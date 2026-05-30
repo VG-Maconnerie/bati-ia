@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/main.css">
+  <title>VG Maçonnerie - Dossier Chantier Intelligent</title>
+
+</head>
+
+<body>
+  <header>
+    <img id="logoEntreprise" src="logo-vg.png" alt="VG Maçonnerie" class="logo-vg">
+    <h1>Dossier Chantier Intelligent</h1>
+    <p>Devis • Planning • Risques • Matériaux • Écologie</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Paramètres chantier</h2>
+
+      <label>Changer le logo entreprise</label>
+      <input type="file" id="logoUpload" accept="image/png,image/jpeg">
+
+      <label>Nom client / chantier</label>
+      <input id="nomClient" value="Clôture Martin">
+
+      <label>Type de chantier</label>
+      <select id="typeTravaux">
+        <option value="cloture">Clôture / mur</option>
+        <option value="terrasse">Terrasse béton</option>
+        <option value="dallage">Dallage béton</option>
+        <option value="placo">Placo / BA13</option>
+      </select>
+
+      <div class="grid2">
+        <div>
+          <label>Surface générale m²</label>
+          <input id="surface" type="number" value="40" min="0" step="0.1">
+        </div>
+        <div>
+          <label>Marge %</label>
+          <input id="marge" type="number" value="25" min="0" step="1">
+        </div>
+      </div>
+
+      <h3>Dimensions clôture / mur</h3>
+      <div class="grid2">
+        <div>
+          <label>Longueur m</label>
+          <input id="longueur" type="number" value="20" min="0" step="0.1">
+        </div>
+        <div>
+          <label>Hauteur m</label>
+          <input id="hauteur" type="number" value="2" min="0" step="0.1">
+        </div>
+      </div>
+
+      <h3>Choisir uniquement les calculs utiles</h3>
+
+      <div class="option-box">
+        <label class="checkline"><input type="checkbox" id="useParpaing"> Calcul parpaings</label>
+        <div class="grid2">
+          <div>
+            <label>Prix parpaing €</label>
+            <input id="prixParpaing" type="number" value="2.10" min="0" step="0.01">
+          </div>
+          <div>
+            <label>Perte %</label>
+            <input id="perteParpaing" type="number" value="5" min="0" step="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="option-box">
+        <label class="checkline"><input type="checkbox" id="useFondation"> Calcul fondation béton</label>
+        <div class="grid2">
+          <div>
+            <label>Largeur m</label>
+            <input id="largeurFondation" type="number" value="0.40" min="0" step="0.01">
+          </div>
+          <div>
+            <label>Profondeur m</label>
+            <input id="profondeurFondation" type="number" value="0.50" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <div class="option-box">
+        <label class="checkline"><input type="checkbox" id="useFerraillage"> Calcul ferraillage</label>
+        <label>Majoration ferraillage %</label>
+        <input id="majorationFerraillage" type="number" value="10" min="0" step="1">
+      </div>
+
+      <div class="option-box">
+        <label class="checkline"><input type="checkbox" id="useClotureRigide"> Calcul clôture rigide</label>
+        <div class="grid2">
+          <div>
+            <label>Largeur panneau m</label>
+            <input id="largeurPanneau" type="number" value="2.50" min="0" step="0.01">
+          </div>
+          <div>
+            <label>Prix panneau €</label>
+            <input id="prixPanneau" type="number" value="45" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <div class="option-box">
+        <label class="checkline"><input type="checkbox" id="useGrillage"> Calcul grillage souple</label>
+        <div class="grid2">
+          <div>
+            <label>Rouleau m</label>
+            <input id="longueurRouleau" type="number" value="25" min="0" step="1">
+          </div>
+          <div>
+            <label>Prix rouleau €</label>
+            <input id="prixRouleau" type="number" value="80" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+
+      <h3>Terrain / trajet / écologie</h3>
+      <div class="grid2">
+        <div>
+          <label>Terrain</label>
+          <select id="terrain">
+            <option value="plat">Plat</option>
+            <option value="humide">Humide</option>
+            <option value="pente">Pente</option>
+          </select>
+        </div>
+        <div>
+          <label>Accès</label>
+          <select id="acces">
+            <option value="facile">Facile</option>
+            <option value="moyen">Moyen</option>
+            <option value="difficile">Difficile</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Trajet A/R km</label>
+          <input id="distanceKm" type="number" value="40" min="0">
+        </div>
+        <div>
+          <label>Conso L/100</label>
+          <input id="conso" type="number" value="8" min="0" step="0.1">
+        </div>
+      </div>
+
+      <label>Prix carburant €/L</label>
+      <input id="prixCarburant" type="number" value="1.85" min="0" step="0.01">
+
+      <label>Green chantier</label>
+      <select id="greenOption">
+        <option value="bon">Tri déchets + trajet optimisé</option>
+        <option value="moyen">Gestion standard</option>
+        <option value="faible">Non optimisé</option>
+      </select>
+
+      <label>Observations</label>
+      <textarea id="observations">Chantier à adapter selon besoin réel. Les champs non cochés restent à zéro.</textarea>
+
+      <button class="btn-blue" onclick="generer()">Générer le dossier</button>
+      <button class="btn-green" onclick="exporterDrawio()">Exporter diagrams.net</button>
+      <button class="btn-orange" onclick="window.print()">Imprimer / PDF</button>
+
+      <p class="note">Principe : tu coches seulement ce que Greg utilise. Le reste reste à 0.</p>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Synthèse chantier</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Chantier</span><strong id="outType">-</strong></div>
+          <div class="kpi"><span>Surface mur</span><strong id="outSurfaceMur">0 m²</strong></div>
+          <div class="kpi"><span>Durée estimée</span><strong id="outDuree">0 j</strong></div>
+          <div class="kpi"><span>Niveau risque</span><strong id="outRisque">Moyen</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quantités sélectionnées</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Parpaings</span><strong id="outParpaings">0</strong></div>
+          <div class="kpi"><span>Béton fondation</span><strong id="outBeton">0 m³</strong></div>
+          <div class="kpi"><span>Ferraillage</span><strong id="outFerraillage">0 ml</strong></div>
+          <div class="kpi"><span>Panneaux / rouleaux</span><strong id="outCloture">0</strong></div>
+        </div>
+
+        <table>
+          <thead><tr><th>Élément</th><th>Quantité</th><th>Coût estimé</th><th>Règle</th></tr></thead>
+          <tbody id="tableMateriaux"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Prix & trajet</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Coût matériaux</span><strong id="outCoutMateriaux">0 €</strong></div>
+          <div class="kpi"><span>Coût carburant</span><strong id="outCarburant">0 €</strong></div>
+          <div class="kpi"><span>Total avec marge</span><strong id="outTotal">0 €</strong></div>
+          <div class="kpi"><span>Marge</span><strong id="outMarge">0 %</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Green-IA™</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Score</span><strong id="outGreen">0 / 100</strong></div>
+          <div class="kpi"><span>Recommandation</span><strong id="outRecoGreen">-</strong></div>
+          <div class="kpi"><span>Transport</span><strong id="outTransport">-</strong></div>
+          <div class="kpi"><span>Déchets</span><strong id="outDechets">-</strong></div>
+        </div>
+        <div class="eco-bar"><div id="ecoFill" class="eco-fill"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Feuille de route</h2>
+        <table>
+          <thead><tr><th>Étape</th><th>Action</th><th>Contrôle</th></tr></thead>
+          <tbody id="tableRoadmap"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Risques</h2>
+        <table>
+          <thead><tr><th>Risque</th><th>Niveau</th><th>Préconisation</th></tr></thead>
+          <tbody id="tableRisques"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Flux diagrams.net</h2>
+        <div id="flow" class="flow"></div>
+      </div>
+
+      <div class="card json-card">
+        <h2>JSON chantier</h2>
+        <div id="jsonOut" class="json-box"></div>
+      </div>
+    </section>
+
+    <div class="card signature-card">
+
+    <h2>Validation du dossier</h2>
+
+    <table>
+        <tr>
+            <td><strong>Date d'émission :</strong></td>
+            <td id="dateEmission"></td>
+        </tr>
+
+        <tr>
+            <td><strong>Validité :</strong></td>
+            <td>60 jours</td>
+        </tr>
+
+        <tr>
+            <td><strong>Date limite :</strong></td>
+            <td id="dateLimite"></td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <div class="signature-zone">
+
+        <div>
+            <strong>VG Maçonnerie</strong>
+            <br><br><br><br>
+            ______________________
+        </div>
+
+        <div>
+            <strong>Client</strong>
+            <br><br><br><br>
+            ______________________
+        </div>
+
+    </div>
+
+</div>
+  </main>
+
+  <script>
+    let data = {};
+
+    function n(id){ return Number(document.getElementById(id).value || 0); }
+    function v(id){ return document.getElementById(id).value; }
+    function checked(id){ return document.getElementById(id).checked; }
+    function euro(x){ return Math.round(x).toLocaleString('fr-FR') + ' €'; }
+
+    document.getElementById('logoUpload').addEventListener('change', function(e){
+      const fichier = e.target.files[0];
+      if(!fichier) return;
+      const lecteur = new FileReader();
+      lecteur.onload = function(event){
+        document.getElementById('logoEntreprise').src = event.target.result;
+      };
+      lecteur.readAsDataURL(fichier);
+    });
+
+    function generer(){
+      const nom = v('nomClient');
+      const type = v('typeTravaux');
+      const surface = n('surface');
+      const longueur = n('longueur');
+      const hauteur = n('hauteur');
+      const surfaceMur = longueur * hauteur;
+      const marge = n('marge');
+      const terrain = v('terrain');
+      const acces = v('acces');
+      const distance = n('distanceKm');
+      const conso = n('conso');
+      const prixCarburant = n('prixCarburant');
+
+      let materiaux = [];
+      let coutMateriaux = 0;
+      let parpaings = 0;
+      let beton = 0;
+      let ferraillage = 0;
+      let clotureQty = 0;
+
+      if(checked('useParpaing')){
+        const perte = 1 + n('perteParpaing') / 100;
+        parpaings = Math.ceil((surfaceMur / 0.10) * perte);
+        const cout = parpaings * n('prixParpaing');
+        coutMateriaux += cout;
+        materiaux.push(['Parpaings 20x20x50', parpaings + ' unités', euro(cout), 'Surface mur / 0,10 m² + perte']);
+      }
+
+      if(checked('useFondation')){
+        beton = longueur * n('largeurFondation') * n('profondeurFondation');
+        const cout = beton * 145;
+        coutMateriaux += cout;
+        materiaux.push(['Béton fondation', beton.toFixed(2) + ' m³', euro(cout), 'Longueur × largeur × profondeur']);
+      }
+
+      if(checked('useFerraillage')){
+        ferraillage = longueur * (1 + n('majorationFerraillage') / 100);
+        const cout = ferraillage * 8;
+        coutMateriaux += cout;
+        materiaux.push(['Ferraillage', Math.ceil(ferraillage) + ' ml', euro(cout), 'Longueur + majoration']);
+      }
+
+      if(checked('useClotureRigide')){
+        const panneaux = Math.ceil(longueur / n('largeurPanneau'));
+        const poteaux = panneaux + 1;
+        const cout = panneaux * n('prixPanneau') + poteaux * 18;
+        clotureQty += panneaux;
+        coutMateriaux += cout;
+        materiaux.push(['Panneaux rigides', panneaux + ' panneaux + ' + poteaux + ' poteaux', euro(cout), 'Longueur / largeur panneau']);
+      }
+
+      if(checked('useGrillage')){
+        const rouleaux = Math.ceil(longueur / n('longueurRouleau'));
+        const poteaux = Math.ceil(longueur / 2.5) + 1;
+        const cout = rouleaux * n('prixRouleau') + poteaux * 12;
+        clotureQty += rouleaux;
+        coutMateriaux += cout;
+        materiaux.push(['Grillage souple', rouleaux + ' rouleau(x) + ' + poteaux + ' poteaux', euro(cout), 'Longueur / rouleau']);
+      }
+
+      if(materiaux.length === 0){
+        materiaux.push(['Aucun calcul sélectionné', '0', '0 €', 'Coche un élément à calculer']);
+      }
+
+      const carburantL = distance * conso / 100;
+      const coutCarburant = carburantL * prixCarburant;
+
+      let coefRisque = 0;
+      let risques = [];
+
+      if(terrain === 'humide'){
+        coefRisque += 10;
+        risques.push(['Sol humide', 'Élevé', 'Prévoir drainage et contrôler portance']);
+      }
+      if(terrain === 'pente'){
+        coefRisque += 8;
+        risques.push(['Terrain en pente', 'Moyen', 'Contrôler niveaux et retenue de terre']);
+      }
+      if(acces === 'moyen'){
+        coefRisque += 5;
+        risques.push(['Accès moyen', 'Moyen', 'Prévoir zone de manœuvre']);
+      }
+      if(acces === 'difficile'){
+        coefRisque += 15;
+        risques.push(['Accès difficile', 'Élevé', 'Vérifier livraison, stockage et engins']);
+      }
+
+      risques.push(['Météo', 'Moyen', 'Vérifier pluie, gel ou forte chaleur avant coulage']);
+      risques.push(['Qualité', 'Moyen', 'Faire photos avant fermeture ou coulage']);
+
+      const mainOeuvreBase = type === 'placo' ? surface * 45 : (surfaceMur || surface) * 120;
+      const mainOeuvre = mainOeuvreBase * (1 + coefRisque / 100);
+      const totalSansMarge = coutMateriaux + coutCarburant + mainOeuvre;
+      const totalAvecMarge = totalSansMarge * (1 + marge / 100);
+
+      let duree = '2 à 3 j';
+      if(type === 'cloture') duree = longueur <= 20 ? '3 à 5 j' : '5 à 8 j';
+      if(type === 'terrasse') duree = surface <= 40 ? '3 à 4 j' : '5 à 6 j';
+      if(type === 'dallage') duree = surface <= 80 ? '4 j' : '5 à 7 j';
+      if(type === 'placo') duree = surface <= 60 ? '3 à 4 j' : '5 à 6 j';
+
+      const risqueGlobal = coefRisque >= 15 ? 'Élevé' : 'Moyen';
+
+      let green = 50;
+      const greenOption = v('greenOption');
+      if(greenOption === 'bon') green = 90;
+      if(greenOption === 'moyen') green = 60;
+      if(greenOption === 'faible') green = 35;
+      if(distance > 80) green -= 10;
+      green = Math.max(0, Math.min(100, green));
+
+      const roadmap = [
+        ['Préparation','Vérification devis, accès, matériel','Validation avant départ'],
+        ['Implantation','Traçage, mesures, niveaux','Alignement et limites'],
+        ['Réalisation','Travaux selon éléments sélectionnés','Contrôle qualité étape par étape'],
+        ['Finition','Nettoyage, photos, réception','Validation client']
+      ];
+
+      const flow = ['Devis','Analyse IA','Calculs sélectionnés','Planning','Risques','Green IA','Réception'];
+
+      data = {
+        chantier:nom,
+        type,
+        surface,
+        longueur,
+        hauteur,
+        surfaceMur,
+        selections:{
+          parpaing:checked('useParpaing'),
+          fondation:checked('useFondation'),
+          ferraillage:checked('useFerraillage'),
+          clotureRigide:checked('useClotureRigide'),
+          grillage:checked('useGrillage')
+        },
+        quantites:{parpaings, betonM3:beton.toFixed(2), ferraillageMl:Math.ceil(ferraillage), clotureQty},
+        prix:{coutMateriaux:euro(coutMateriaux), coutCarburant:euro(coutCarburant), totalAvecMarge:euro(totalAvecMarge), marge:marge + '%'},
+        risques,
+        green,
+        roadmap,
+        flow
+      };
+
+      document.getElementById('outType').innerText = type;
+      document.getElementById('outSurfaceMur').innerText = surfaceMur.toFixed(1) + ' m²';
+      document.getElementById('outDuree').innerText = duree;
+      document.getElementById('outRisque').innerText = risqueGlobal;
+
+      document.getElementById('outParpaings').innerText = parpaings;
+      document.getElementById('outBeton').innerText = beton.toFixed(2) + ' m³';
+      document.getElementById('outFerraillage').innerText = Math.ceil(ferraillage) + ' ml';
+      document.getElementById('outCloture').innerText = clotureQty;
+
+      document.getElementById('outCoutMateriaux').innerText = euro(coutMateriaux);
+      document.getElementById('outCarburant').innerText = euro(coutCarburant);
+      document.getElementById('outTotal').innerText = euro(totalAvecMarge);
+      document.getElementById('outMarge').innerText = marge + ' %';
+
+      document.getElementById('outGreen').innerText = green + ' / 100';
+      document.getElementById('outRecoGreen').innerText = green >= 80 ? 'Très bon' : green >= 60 ? 'Bon' : 'À améliorer';
+      document.getElementById('outTransport').innerText = greenOption === 'bon' ? 'Optimisé' : 'Standard';
+      document.getElementById('outDechets').innerText = greenOption === 'bon' ? 'Tri prévu' : 'À préciser';
+      document.getElementById('ecoFill').style.width = green + '%';
+
+      document.getElementById('tableMateriaux').innerHTML = materiaux.map(m => `<tr><td>${m[0]}</td><td><strong>${m[1]}</strong></td><td>${m[2]}</td><td>${m[3]}</td></tr>`).join('');
+      document.getElementById('tableRoadmap').innerHTML = roadmap.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+      document.getElementById('tableRisques').innerHTML = risques.map(r => `<tr><td>${r[0]}</td><td><span class="badge ${r[1] === 'Élevé' ? 'danger' : 'warn'}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('');
+      document.getElementById('flow').innerHTML = flow.map((f,i) => `<span>${f}</span>${i < flow.length - 1 ? '<b class="arrow">→</b>' : ''}`).join('');
+      document.getElementById('jsonOut').innerText = JSON.stringify(data,null,2);
+    }
+
+    function escapeXml(value){
+      return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+    }
+
+    function exporterDrawio(){
+      generer();
+      let cells = '<mxCell id="0"/>\n<mxCell id="1" parent="0"/>\n';
+      let x = 40;
+      const y = 80;
+
+      data.flow.forEach((step,i) => {
+        const id = 's' + i;
+        cells += `<mxCell id="${id}" value="${escapeXml(step)}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="150" height="55" as="geometry"/></mxCell>\n`;
+        if(i > 0){
+          cells += `<mxCell id="e${i}" style="endArrow=block;html=1;strokeColor=#16a34a;" edge="1" parent="1" source="s${i-1}" target="${id}"><mxGeometry relative="1" as="geometry"/></mxCell>\n`;
+        }
+        x += 220;
+      });
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="${escapeXml(data.chantier || 'VG Maçonnerie')}">
+    <mxGraphModel><root>${cells}</root></mxGraphModel>
+  </diagram>
+</mxfile>`;
+
+      const blob = new Blob([xml],{type:'application/xml'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'chantier-vg-maconnerie.drawio';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    const aujourdhui = new Date();
+
+document.getElementById("dateEmission").innerText =
+aujourdhui.toLocaleDateString("fr-FR");
+
+const dateLimite = new Date();
+
+dateLimite.setDate(
+   dateLimite.getDate() + 60
+);
+
+document.getElementById("dateLimite").innerText =
+dateLimite.toLocaleDateString("fr-FR");
+
+    generer();
+  </script>
+</body>
+</html>
